@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>三大落地策略 — 負責任AI執行中心</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+.strategy-full{border-radius:20px;padding:36px;margin-bottom:28px;position:relative;overflow:hidden}
+.strategy-full.s1{background:linear-gradient(140deg,#0D3D6E,#1A5FA8);color:#fff}
+.strategy-full.s2{background:linear-gradient(140deg,#0A5E45,#00A878);color:#fff}
+.strategy-full.s3{background:linear-gradient(140deg,#7A5B0A,#C8972A);color:#fff}
+.sf-num{font-size:80px;font-weight:900;opacity:.1;position:absolute;top:-10px;right:20px;line-height:1}
+.sf-tag{font-size:10px;letter-spacing:3px;opacity:.65;margin-bottom:10px;text-transform:uppercase}
+.sf-title{font-size:24px;font-weight:900;margin-bottom:20px}
+.sf-items{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.sf-item{background:rgba(255,255,255,.1);border-radius:10px;padding:14px 16px}
+.sf-item .si-title{font-size:13px;font-weight:700;margin-bottom:4px}
+.sf-item .si-desc{font-size:12px;opacity:.8;line-height:1.5}
+</style>
+</head>
+<body>
+<script src="nav.js"></script>
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="page-breadcrumb"><a href="index.html">首頁</a><span>›</span>三大落地策略</div>
+    <div class="page-num-badge">04 · THREE STRATEGIES</div>
+    <h1>🎯 三大落地實施策略</h1>
+    <p>依衛福部資訊處指引，從資安隱私、透明度、生命週期監管三面向全面落實負責任AI。</p>
+  </div>
+</div>
+<div class="page-body">
+  <div class="strategy-full s1">
+    <div class="sf-num">1</div>
+    <div class="sf-tag">STRATEGY 01 · SECURITY & PRIVACY</div>
+    <div class="sf-title">資訊安全與隱私保護</div>
+    <div class="sf-items">
+      <div class="sf-item"><div class="si-title">🔒 資料加密</div><div class="si-desc">資料傳輸採用TLS 1.2以上加密，靜態資料亦加密保護</div></div>
+      <div class="sf-item"><div class="si-title">🙈 去識別化</div><div class="si-desc">依GDPR/HIPAA規範移除個人可識別資料</div></div>
+      <div class="sf-item"><div class="si-title">🔑 存取控管</div><div class="si-desc">RBAC角色管理，僅授權人員可存取敏感資料</div></div>
+      <div class="sf-item"><div class="si-title">🚨 應變計畫</div><div class="si-desc">建立個資外洩緊急應變計畫與通報機制</div></div>
+      <div class="sf-item"><div class="si-title">🛡️ 網路安全</div><div class="si-desc">防火牆、入侵偵測/防護系統（IDS/IPS）</div></div>
+      <div class="sf-item"><div class="si-title">✅ 定期查核</div><div class="si-desc">定期執行資安稽核，確保措施持續有效</div></div>
+    </div>
+  </div>
+  <div class="strategy-full s2">
+    <div class="sf-num">2</div>
+    <div class="sf-tag">STRATEGY 02 · TRANSPARENCY & EXPLAINABILITY</div>
+    <div class="sf-title">透明度強化與可解釋性分析</div>
+    <div class="sf-items">
+      <div class="sf-item"><div class="si-title">🌐 九大揭露</div><div class="si-desc">依ONC HTI-1建立九大透明性揭露公開網頁</div></div>
+      <div class="sf-item"><div class="si-title">📊 SHAP值</div><div class="si-desc">特徵重要性分析，說明每個特徵對預測的貢獻</div></div>
+      <div class="sf-item"><div class="si-title">🖼️ 顯著性圖</div><div class="si-desc">Saliency Maps突出影像中影響模型決策的區域</div></div>
+      <div class="sf-item"><div class="si-title">🔍 LIME</div><div class="si-desc">局部可解釋模型不可知解釋，單一預測解析</div></div>
+      <div class="sf-item"><div class="si-title">📋 外部驗證</div><div class="si-desc">跨機構驗證結果公開，確保模型泛化能力</div></div>
+      <div class="sf-item"><div class="si-title">📈 效能公開</div><div class="si-desc">靈敏度、特異性、AUC等量化指標定期更新</div></div>
+    </div>
+  </div>
+  <div class="strategy-full s3">
+    <div class="sf-num">3</div>
+    <div class="sf-tag">STRATEGY 03 · AI LIFECYCLE MONITORING</div>
+    <div class="sf-title">AI生命週期循環監測</div>
+    <div class="sf-items">
+      <div class="sf-item"><div class="si-title">🔄 定期驗證</div><div class="si-desc">至少每半年進行一次獨立樣本效能驗證</div></div>
+      <div class="sf-item"><div class="si-title">⚠️ 警示閾值</div><div class="si-desc">設定效能警示閾值（如靈敏度低於85%暫停服務）</div></div>
+      <div class="sf-item"><div class="si-title">🧠 再訓練</div><div class="si-desc">模型漂移偵測，新資料補充訓練機制</div></div>
+      <div class="sf-item"><div class="si-title">💬 回饋收集</div><div class="si-desc">收集臨床醫師與病患回饋，持續改進</div></div>
+      <div class="sf-item"><div class="si-title">📑 季度稽核</div><div class="si-desc">每季填寫監管追蹤表，KPI追蹤與分析</div></div>
+      <div class="sf-item"><div class="si-title">📅 年度評估</div><div class="si-desc">年度效益評估，決定展延、修正或停用</div></div>
+    </div>
+  </div>
+</div>
+</body></html>

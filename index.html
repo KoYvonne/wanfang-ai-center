@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>負責任AI執行中心 — 臺北醫學大學 萬芳醫院</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+body { padding-top: 0; }
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0D3D6E 0%, #1A5FA8 55%, #1E7A5F 100%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 80px 48px 60px; position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-content { position: relative; }
+.hero-badge {
+  display: inline-block; background: rgba(200,151,42,.25); border: 1px solid var(--gold);
+  color: #f0c84a; font-size: 11px; letter-spacing: 3px; padding: 5px 18px;
+  border-radius: 20px; margin-bottom: 28px; font-weight: 500;
+}
+.hero h1 { font-size: clamp(36px,5vw,62px); font-weight: 900; color: #fff; line-height: 1.15; margin-bottom: 10px; }
+.hero h1 em { color: #7DD3C8; font-style: normal; }
+.hero h2 { font-size: 17px; color: rgba(255,255,255,.68); font-weight: 400; margin-bottom: 52px; }
+.hero-stats { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; margin-bottom: 52px; }
+.stat-card {
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18);
+  border-radius: 14px; padding: 18px 26px; color: #fff; text-align: left; min-width: 155px;
+}
+.stat-card .sn { font-size: 30px; font-weight: 900; color: #7DD3C8; line-height: 1; }
+.stat-card .sl { font-size: 12px; color: rgba(255,255,255,.7); margin-top: 5px; }
+
+/* 8-section nav grid */
+.section-nav { display: grid; grid-template-columns: repeat(8,1fr); gap: 10px; max-width: 980px; width: 100%; }
+.sn-card {
+  background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.15);
+  border-radius: 14px; padding: 18px 10px 14px; text-decoration: none; color: #fff;
+  text-align: center; transition: all .2s; display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.sn-card:hover { background: rgba(255,255,255,.18); border-color: rgba(255,255,255,.35); transform: translateY(-3px); }
+.sn-card .sn-icon { font-size: 22px; }
+.sn-card .sn-num { font-size: 9px; letter-spacing: 2px; opacity: .55; }
+.sn-card .sn-title { font-size: 12px; font-weight: 600; line-height: 1.3; }
+</style>
+</head>
+<body>
+<script src="nav.js"></script>
+
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">RESPONSIBLE AI EXECUTION CENTER</div>
+    <h1><span style="font-size:0.5em;display:block;margin-bottom:8px;color:rgba(255,255,255,.85);font-weight:600;">臺北醫學大學 萬芳醫院</span>負責任<em>AI</em>執行中心</h1>
+    <h2>Responsible AI Execution Center — Taipei Medical University, Wan Fang Hospital</h2>
+
+    <div class="hero-stats">
+      <div class="stat-card"><div class="sn">WHO</div><div class="sl">六大倫理原則</div></div>
+      <div class="stat-card"><div class="sn">FAVES</div><div class="sl">公平·適當·確實·有效·安全</div></div>
+      <div class="stat-card"><div class="sn">9</div><div class="sl">大透明性揭露項目</div></div>
+      <div class="stat-card"><div class="sn">AI</div><div class="sl">生命週期持續監管</div></div>
+    </div>
+
+
+  <div class="section-nav">
+    <a class="sn-card" href="p1_origin.html"><div class="sn-icon">🏛️</div><div class="sn-num">01</div><div class="sn-title">成立緣由</div></a>
+    <a class="sn-card" href="p2_intro.html"><div class="sn-icon">🏥</div><div class="sn-num">02</div><div class="sn-title">中心介紹</div></a>
+    <a class="sn-card" href="p3_org.html"><div class="sn-icon">🗂️</div><div class="sn-num">03</div><div class="sn-title">組織及辦法</div></a>
+    <a class="sn-card" href="p4_strategy.html"><div class="sn-icon">🎯</div><div class="sn-num">04</div><div class="sn-title">三大策略</div></a>
+    <a class="sn-card" href="p5_transparency.html"><div class="sn-icon">🔍</div><div class="sn-num">05</div><div class="sn-title">九大透明性原則</div></a>
+    <a class="sn-card" href="p6_process.html"><div class="sn-icon">📋</div><div class="sn-num">06</div><div class="sn-title">申請流程</div></a>
+    <a class="sn-card" href="p7_contact.html"><div class="sn-icon">📞</div><div class="sn-num">07</div><div class="sn-title">聯繫窗口</div></a>
+    <a class="sn-card" href="p8_cases.html"><div class="sn-icon">💡</div><div class="sn-num">08</div><div class="sn-title">AI實例</div></a>
+  </div>  
+</div>
+
+</body>
+</html>

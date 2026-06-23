@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>中心介紹 — 負責任AI執行中心</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+.service-card { background:var(--white); border-radius:16px; padding:28px; border:1.5px solid var(--border); text-align:center; transition:transform .2s,box-shadow .2s; }
+.service-card:hover { transform:translateY(-4px); box-shadow:0 12px 32px rgba(26,95,168,.1); }
+.sc-icon { width:60px; height:60px; border-radius:50%; margin:0 auto 18px; display:flex; align-items:center; justify-content:center; font-size:26px; }
+.service-card h3 { font-size:16px; font-weight:700; color:var(--blue-dark); margin-bottom:10px; }
+.service-card p { font-size:13.5px; color:var(--text-mid); line-height:1.75; }
+.highlight-box { background:linear-gradient(135deg,var(--blue-dark),var(--blue)); border-radius:16px; padding:36px; color:#fff; }
+.highlight-box h3 { font-size:18px; font-weight:700; color:#7DD3C8; margin-bottom:18px; }
+.hb-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.hb-item { background:rgba(255,255,255,.09); border-radius:10px; padding:16px; }
+.hb-item .hi-title { font-size:14px; font-weight:700; color:#fff; margin-bottom:6px; }
+.hb-item .hi-desc { font-size:12.5px; color:rgba(255,255,255,.7); line-height:1.6; }
+</style>
+</head>
+<body>
+<script src="nav.js"></script>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="page-breadcrumb"><a href="index.html">首頁</a><span>›</span>中心介紹</div>
+    <div class="page-num-badge">02 · CENTER INTRODUCTION</div>
+    <h1>🏥 中心介紹</h1>
+    <p>整合資安、倫理、法規三大審查機制，提供全院AI系統導入的一站式管理服務。</p>
+  </div>
+</div>
+
+<div class="page-body">
+  <div class="sec-label">六大服務範疇</div>
+  <h2 class="sec-title">負責任AI執行中心服務範疇</h2>
+  <p class="sec-sub">從申請審查到生命週期監管，全程陪伴每一個AI系統安全落地。</p>
+
+  <div class="card-grid-3">
+    <div class="service-card">
+      <div class="sc-icon" style="background:#EBF5FF">🛡️</div>
+      <h3>資訊安全審查</h3>
+      <p>依個資法、GDPR、HIPAA規範，審查AI系統之資料加密、存取控管、個資去識別化及資安合規性。</p>
+      <div class="badge-row" style="justify-content:center"><span class="badge badge-blue">ISO 27001</span><span class="badge badge-blue">個資法</span><span class="badge badge-blue">HIPAA</span></div>
+    </div>
+    <div class="service-card">
+      <div class="sc-icon" style="background:#E0F5EE">⚖️</div>
+      <h3>倫理合規審查</h3>
+      <p>落實WHO六大原則，審查AI透明度、演算法公平性、病人知情同意機制，確保以人為本。</p>
+      <div class="badge-row" style="justify-content:center"><span class="badge badge-green">透明性</span><span class="badge badge-green">公平性</span><span class="badge badge-green">知情同意</span></div>
+    </div>
+    <div class="service-card">
+      <div class="sc-icon" style="background:#FEF3D7">📋</div>
+      <h3>法規遵循審查</h3>
+      <p>確認TFDA查驗登記狀態、醫療法規符合性，及ONC HTI-1 FAVES框架審查要求。</p>
+      <div class="badge-row" style="justify-content:center"><span class="badge badge-gold">TFDA</span><span class="badge badge-gold">FAVES</span><span class="badge badge-gold">醫療法</span></div>
+    </div>
+    <div class="service-card">
+      <div class="sc-icon" style="background:#F3E8FF">🔄</div>
+      <h3>AI生命週期監管</h3>
+      <p>建立AI系統部署後的持續監測機制，定期效能驗證（至少每半年一次），設定效能警示閾值。</p>
+      <div class="badge-row" style="justify-content:center"><span class="badge badge-blue">季度稽核</span><span class="badge badge-blue">效能監測</span></div>
+    </div>
+    <div class="service-card">
+      <div class="sc-icon" style="background:#EBF5FF">🔬</div>
+      <h3>可解釋性分析</h3>
+      <p>提供SHAP值分析、顯著性圖、LIME局部解釋等XAI方法，提升醫事人員對AI決策的理解與信任。</p>
+      <div class="badge-row" style="justify-content:center"><span class="badge badge-blue">SHAP</span><span class="badge badge-blue">LIME</span><span class="badge badge-blue">XAI</span></div>
+    </div>
+    <div class="service-card">
+      <div class="sc-icon" style="background:#E0F5EE">📊</div>
+      <h3>九大透明性揭露</h3>
+      <p>依ONC HTI-1規則，公開AI系統之介入詳情、目的、開發細節、公平性流程、效能指標等九項資訊。</p>
+      <div class="badge-row" style="justify-content:center"><span class="badge badge-green">ONC HTI-1</span><span class="badge badge-green">公開揭露</span></div>
+    </div>
+  </div>
+
+  <div class="sec-divider"></div>
+
+
+  <div class="highlight-box">
+    <h3>九大透明性揭露項目（依衛福部公告版本）</h3>
+    <div class="hb-grid">
+      <div class="hb-item"><div class="hi-title">① AI 詳情及輸出</div><div class="hi-desc">AI系統功能說明與輸出格式</div></div>
+      <div class="hb-item"><div class="hi-title">② AI 目的</div><div class="hi-desc">臨床使用目的與適用情境</div></div>
+      <div class="hb-item"><div class="hi-title">③ AI 的警告範圍外使用</div><div class="hi-desc">不應使用之情境與注意事項</div></div>
+      <div class="hb-item"><div class="hi-title">④ AI 開發詳情及輸入特徵</div><div class="hi-desc">訓練資料、演算法、輸入變數</div></div>
+      <div class="hb-item"><div class="hi-title">⑤ 確保 AI 開發公平性的過程</div><div class="hi-desc">偏見檢測與緩解方法</div></div>
+      <div class="hb-item"><div class="hi-title">⑥ 外部驗證過程</div><div class="hi-desc">跨機構驗證資料與結果</div></div>
+      <div class="hb-item"><div class="hi-title">⑦ 模型表現的量化指標</div><div class="hi-desc">靈敏度、特異性、AUC等指標</div></div>
+      <div class="hb-item"><div class="hi-title">⑧ AI 實施與使用的持續維護</div><div class="hi-desc">部署後監控與維護計畫</div></div>
+      <div class="hb-item"><div class="hi-title">⑨ 更新和持續驗證或公平性評估計畫</div><div class="hi-desc">定期更新與公平性評估排程</div></div>
+    </div>
+  </div>
+</div>
+
+</body></html>

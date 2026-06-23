@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>AI實例 — 負責任AI執行中心</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+.case-card{background:var(--white);border:1.5px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:28px;transition:box-shadow .2s}
+.case-card:hover{box-shadow:0 8px 28px rgba(26,95,168,.1)}
+.case-header{padding:24px 28px 20px;border-bottom:1px solid var(--border)}
+.case-tag-row{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.case-tag{font-size:10px;font-weight:600;letter-spacing:1px;padding:2px 9px;border-radius:20px;text-transform:uppercase}
+.ct-img{background:var(--blue-light);color:var(--blue)}
+.ct-nlp{background:var(--accent-light);color:#0A6E4F}
+.ct-cds{background:#FEF3D7;color:#7A5B0A}
+.ct-mon{background:#F3E8FF;color:#6B21A8}
+.ct-ok{background:#D1FAE5;color:#065F46}
+.ct-rw{background:#FEF3C7;color:#92400E}
+.case-header h3{font-size:18px;font-weight:700;color:var(--blue-dark);margin-bottom:6px}
+.case-header p{font-size:13.5px;color:var(--text-mid)}
+.case-body{padding:22px 28px}
+.metrics-row{display:flex;gap:28px;flex-wrap:wrap;margin-bottom:18px}
+.metric{text-align:center}
+.m-val{font-size:24px;font-weight:900;color:var(--blue);line-height:1}
+.m-lbl{font-size:11px;color:var(--text-light);margin-top:3px}
+.status-row{display:flex;align-items:center;gap:8px;font-size:13px}
+.dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.dot-g{background:var(--accent)}
+.dot-b{background:var(--blue)}
+.dot-o{background:#F59E0B}
+.transparency-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.tg-item{background:#F8FAFD;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:12px;color:var(--text-mid);display:flex;align-items:center;gap:6px}
+.tg-item.ok{background:var(--accent-light);border-color:#86EFAC;color:#065F46}
+.tg-item.na{background:#FEF3C7;border-color:#FCD34D;color:#92400E}
+.sec-divider-sm{height:1px;background:var(--border);margin:12px 0}
+</style>
+</head>
+<body>
+<script src="nav.js"></script>
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="page-breadcrumb"><a href="index.html">首頁</a><span>›</span>AI實例</div>
+    <div class="page-num-badge">07 · AI CASES</div>
+    <h1>💡 院內AI應用實例</h1>
+    <p>已通過負責任AI審查並正式上線之智慧醫療系統，定期公開效能指標，落實九大透明性原則。</p>
+  </div>
+</div>
+<div class="page-body">
+  <div class="sec-label">目前使用中</div>
+  <h2 class="sec-title">AI系統清單</h2>
+  <div class="case-card">待更新</div>
+
+  <!-- <div class="case-card">
+    <div class="case-header">
+      <div class="case-tag-row"><span class="case-tag ct-img">醫學影像</span><span class="case-tag ct-ok">TFDA核可</span><span class="case-tag ct-ok">運行中</span></div>
+      <h3>胸部X光AI輔助判讀系統</h3>
+      <p>協助放射科醫師偵測氣胸、肺炎、胸腔積液等異常，提升判讀效率與準確率。每日自動排程分析，異常案例優先排序。</p>
+    </div>
+    <div class="case-body">
+      <div class="metrics-row">
+        <div class="metric"><div class="m-val">94%</div><div class="m-lbl">靈敏度</div></div>
+        <div class="metric"><div class="m-val">91%</div><div class="m-lbl">特異性</div></div>
+        <div class="metric"><div class="m-val">0.96</div><div class="m-lbl">AUC</div></div>
+        <div class="metric"><div class="m-val">2,840</div><div class="m-lbl">本季服務件</div></div>
+      </div>
+      <div class="status-row"><div class="dot dot-g"></div><span style="color:var(--accent);font-weight:600">運行中</span><span style="color:var(--text-light);margin-left:8px">最近驗證：2026/03</span></div>
+      <div class="sec-divider-sm"></div>
+      <div style="font-size:12px;font-weight:600;color:var(--text-mid);margin-bottom:8px">九大透明性揭露狀態</div>
+      <div class="transparency-grid">
+        <div class="tg-item ok">✓ 介入詳情及輸出</div>
+        <div class="tg-item ok">✓ 介入目的</div>
+        <div class="tg-item ok">✓ 警告範圍外使用</div>
+        <div class="tg-item ok">✓ 開發詳情及輸入特徵</div>
+        <div class="tg-item ok">✓ 確保公平性的過程</div>
+        <div class="tg-item ok">✓ 外部驗證過程</div>
+        <div class="tg-item ok">✓ 模型表現量化指標</div>
+        <div class="tg-item ok">✓ 持續維護說明</div>
+        <div class="tg-item ok">✓ 更新與持續驗證計畫</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <div class="case-tag-row"><span class="case-tag ct-cds">臨床決策支援</span><span class="case-tag ct-ok">TFDA核可</span><span class="case-tag ct-ok">運行中</span></div>
+      <h3>敗血症早期預警系統</h3>
+      <p>整合生命徵象、實驗室數據及病歷資料，提早偵測敗血症風險，發送警示通知醫護人員及時介入。</p>
+    </div>
+    <div class="case-body">
+      <div class="metrics-row">
+        <div class="metric"><div class="m-val">88%</div><div class="m-lbl">靈敏度</div></div>
+        <div class="metric"><div class="m-val">93%</div><div class="m-lbl">特異性</div></div>
+        <div class="metric"><div class="m-val">0.94</div><div class="m-lbl">AUC</div></div>
+        <div class="metric"><div class="m-val">-3.2h</div><div class="m-lbl">早期預警時間</div></div>
+      </div>
+      <div class="status-row"><div class="dot dot-g"></div><span style="color:var(--accent);font-weight:600">運行中</span><span style="color:var(--text-light);margin-left:8px">最近驗證：2026/01</span></div>
+      <div class="sec-divider-sm"></div>
+      <div style="font-size:12px;font-weight:600;color:var(--text-mid);margin-bottom:8px">九大透明性揭露狀態</div>
+      <div class="transparency-grid">
+        <div class="tg-item ok">✓ 介入詳情及輸出</div><div class="tg-item ok">✓ 介入目的</div><div class="tg-item ok">✓ 警告範圍外使用</div>
+        <div class="tg-item ok">✓ 開發詳情及輸入特徵</div><div class="tg-item ok">✓ 確保公平性的過程</div><div class="tg-item ok">✓ 外部驗證過程</div>
+        <div class="tg-item ok">✓ 模型表現量化指標</div><div class="tg-item ok">✓ 持續維護說明</div><div class="tg-item ok">✓ 更新與持續驗證計畫</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <div class="case-tag-row"><span class="case-tag ct-nlp">NLP / 病歷摘要</span><span class="case-tag ct-rw">試運行中</span></div>
+      <h3>出院病歷摘要AI生成系統</h3>
+      <p>自動彙整住院期間診療紀錄，生成結構化出院摘要草稿，供主治醫師審閱修改後定稿。顯著降低行政負擔。</p>
+    </div>
+    <div class="case-body">
+      <div class="metrics-row">
+        <div class="metric"><div class="m-val">87%</div><div class="m-lbl">內容完整度</div></div>
+        <div class="metric"><div class="m-val">-62%</div><div class="m-lbl">撰寫時間</div></div>
+        <div class="metric"><div class="m-val">4.3/5</div><div class="m-lbl">醫師滿意度</div></div>
+        <div class="metric"><div class="m-val">1,560</div><div class="m-lbl">本季服務件</div></div>
+      </div>
+      <div class="status-row"><div class="dot dot-b"></div><span style="color:var(--blue);font-weight:600">試運行中</span><span style="color:var(--text-light);margin-left:8px">預計2026/Q3完整上線</span></div>
+      <div class="sec-divider-sm"></div>
+      <div style="font-size:12px;font-weight:600;color:var(--text-mid);margin-bottom:8px">九大透明性揭露狀態</div>
+      <div class="transparency-grid">
+        <div class="tg-item ok">✓ 介入詳情及輸出</div><div class="tg-item ok">✓ 介入目的</div><div class="tg-item ok">✓ 警告範圍外使用</div>
+        <div class="tg-item ok">✓ 開發詳情及輸入特徵</div><div class="tg-item na">⏳ 確保公平性的過程</div><div class="tg-item na">⏳ 外部驗證過程</div>
+        <div class="tg-item ok">✓ 模型表現量化指標</div><div class="tg-item ok">✓ 持續維護說明</div><div class="tg-item na">⏳ 更新與持續驗證計畫</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header">
+      <div class="case-tag-row"><span class="case-tag ct-mon">病人監測</span><span class="case-tag" style="background:#FEE2E2;color:#991B1B">審查進行中</span></div>
+      <h3>加護病房連續性生理監測AI</h3>
+      <p>整合ICU病患多元生理訊號，預測心血管不良事件，提早30分鐘發送警示，爭取搶救時間。</p>
+    </div>
+    <div class="case-body">
+      <div class="metrics-row">
+        <div class="metric"><div class="m-val">91%</div><div class="m-lbl">靈敏度（試驗）</div></div>
+        <div class="metric"><div class="m-val">89%</div><div class="m-lbl">特異性（試驗）</div></div>
+        <div class="metric"><div class="m-val">0.95</div><div class="m-lbl">AUC（試驗）</div></div>
+        <div class="metric"><div class="m-val">+30min</div><div class="m-lbl">預警提前量</div></div>
+      </div>
+      <div class="status-row"><div class="dot dot-o"></div><span style="color:#B45309;font-weight:600">審查進行中</span><span style="color:var(--text-light);margin-left:8px">預計2026/Q4上線</span></div>
+    </div>
+  </div> -->
+</div>
+</body></html>

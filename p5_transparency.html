@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>九大透明性原則 — 負責任AI執行中心</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+.highlight-box { background:linear-gradient(135deg,var(--blue-dark),var(--blue)); border-radius:16px; padding:36px; color:#fff; }
+.highlight-box h3 { font-size:18px; font-weight:700; color:#7DD3C8; margin-bottom:18px; }
+.hb-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.hb-item { background:rgba(255,255,255,.09); border-radius:10px; padding:16px; }
+.hb-item .hi-title { font-size:14px; font-weight:700; color:#fff; margin-bottom:6px; }
+.hb-item .hi-desc { font-size:12.5px; color:rgba(255,255,255,.7); line-height:1.6; }
+
+.principle-card { background:var(--white); border-radius:16px; padding:28px; border:1.5px solid var(--border); display:flex; gap:20px; align-items:flex-start; transition:transform .2s,box-shadow .2s; }
+.principle-card:hover { transform:translateY(-4px); box-shadow:0 12px 32px rgba(26,95,168,.1); }
+.pc-num { width:48px; height:48px; border-radius:50%; background:linear-gradient(135deg,var(--blue-dark),var(--blue)); color:#fff; font-size:18px; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.pc-body h3 { font-size:16px; font-weight:700; color:var(--blue-dark); margin-bottom:8px; }
+.pc-body p { font-size:13.5px; color:var(--text-mid); line-height:1.75; }
+.card-grid-1 { display:grid; grid-template-columns:1fr; gap:16px; }
+</style>
+</head>
+<body>
+<script src="nav.js"></script>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="page-breadcrumb"><a href="index.html">首頁</a><span>›</span>九大透明性原則</div>
+    <div class="page-num-badge">05 · TRANSPARENCY PRINCIPLES</div>
+    <h1>🔍 九大透明性原則</h1>
+    <p>依衛福部公告版本，AI系統導入須依規揭露九大項目，確保透明、公平、可問責。</p>
+  </div>
+</div>
+
+<div class="page-body">
+  <div class="sec-label">法規依據</div>
+  <h2 class="sec-title">ONC HTI-1 規則與衛福部公告</h2>
+  <p class="sec-sub">美國ONC HTI-1規則要求臨床決策支援AI系統公開揭露九大項目，衛福部參照訂定本版本，作為國內AI醫療系統透明性基準。</p>
+
+  <div class="sec-divider"></div>
+
+  <div class="highlight-box">
+    <h3>九大透明性揭露項目（依衛福部公告版本）</h3>
+    <div class="hb-grid">
+      <div class="hb-item"><div class="hi-title">① AI 詳情及輸出</div><div class="hi-desc">AI系統功能說明與輸出格式</div></div>
+      <div class="hb-item"><div class="hi-title">② AI 目的</div><div class="hi-desc">臨床使用目的與適用情境</div></div>
+      <div class="hb-item"><div class="hi-title">③ AI 的警告範圍外使用</div><div class="hi-desc">不應使用之情境與注意事項</div></div>
+      <div class="hb-item"><div class="hi-title">④ AI 開發詳情及輸入特徵</div><div class="hi-desc">訓練資料、演算法、輸入變數</div></div>
+      <div class="hb-item"><div class="hi-title">⑤ 確保 AI 開發公平性的過程</div><div class="hi-desc">偏見檢測與緩解方法</div></div>
+      <div class="hb-item"><div class="hi-title">⑥ 外部驗證過程</div><div class="hi-desc">跨機構驗證資料與結果</div></div>
+      <div class="hb-item"><div class="hi-title">⑦ 模型表現的量化指標</div><div class="hi-desc">靈敏度、特異性、AUC等指標</div></div>
+      <div class="hb-item"><div class="hi-title">⑧ AI 實施與使用的持續維護</div><div class="hi-desc">部署後監控與維護計畫</div></div>
+      <div class="hb-item"><div class="hi-title">⑨ 更新和持續驗證或公平性評估計畫</div><div class="hi-desc">定期更新與公平性評估排程</div></div>
+    </div>
+  </div>
+
+  <div class="sec-divider"></div>
+
+  <div class="sec-label">詳細說明</div>
+  <h2 class="sec-title">各項揭露內容要求</h2>
+  <p class="sec-sub">各項揭露項目的具體內容要求與說明，供AI系統申請單位參考填報。</p>
+
+  <div class="card-grid-1">
+    <div class="principle-card">
+      <div class="pc-num">①</div>
+      <div class="pc-body">
+        <h3>AI 詳情及輸出</h3>
+        <p>說明AI系統的功能架構、運作原理及輸出格式，包含系統所產生之建議、預測、分類或警示等輸出型態，使臨床人員充分理解系統行為。</p>
+        <div class="badge-row"><span class="badge badge-blue">功能說明</span><span class="badge badge-blue">輸出格式</span><span class="badge badge-blue">系統架構</span></div>
+      </div>
+    </div>
+    <div class="principle-card">
+      <div class="pc-num">②</div>
+      <div class="pc-body">
+        <h3>AI 目的</h3>
+        <p>明確說明AI系統的臨床使用目的、適用病人族群、適用臨床情境，以及在醫療流程中所扮演的輔助角色與決策支援範疇。</p>
+        <div class="badge-row"><span class="badge badge-blue">臨床目的</span><span class="badge badge-blue">適用族群</span><span class="badge badge-blue">使用情境</span></div>
+      </div>
+    </div>
+    <div class="principle-card">
+      <div class="pc-num">③</div>
+      <div class="pc-body">
+        <h3>AI 的警告範圍外使用</h3>
+        <p>列舉不建議或禁止使用本系統之情境、族群或條件，說明系統已知的限制與潛在風險，防止超出驗證範圍的不當使用。</p>
+        <div class="badge-row"><span class="badge badge-gold">使用限制</span><span class="badge badge-gold">風險提示</span><span class="badge badge-gold">禁用情境</span></div>
+      </div>
+    </div>
+    <div class="principle-card">
+      <div class="pc-num">④</div>
+      <div class="pc-body">
+        <h3>AI 開發詳情及輸入特徵</h3>
+        <p>揭露模型訓練所使用的資料集來源、資料規模、資料期間、演算法類型，以及模型所需的輸入變數與特徵定義。</p>
+        <div class="badge-row"><span class="badge badge-blue">訓練資料</span><span class="badge badge-blue">演算法</span><span class="badge badge-blue">輸入變數</span></div>
+      </div>
+    </div>
+    <div class="principle-card">
+      <div class="pc-num">⑤</div>
+      <div class="pc-body">
+        <h3>確保 AI 開發公平性的過程</h3>
+        <p>說明開發過程中針對性別、年齡、種族、社經地位等族群差異所採取的偏見檢測方法、評估結果，以及相應的緩解策略與措施。</p>
+        <div class="badge-row"><span class="badge badge-green">偏見檢測</span><span class="badge badge-green">族群公平</span><span class="badge badge-green">緩解策略</span></div>
+      </div>
+    </div>
+    <div class="principle-card">
+      <div class="pc-num">⑥</div>
+      <div class="pc-body">
+        <h3>外部驗證過程</h3>
+        <p>提供於開發機構以外進行獨立驗證的資料，包含外部驗證機構、驗證資料集特性、驗證結果，以佐證模型的泛用性與可靠性。</p>
+        <div class="badge-row"><span class="badge badge-green">外部機構</span><span class="badge badge-green">獨立驗證</span><span class="badge badge-green">泛用性</span></div>
+      </div>
+    </div>
+    <div class="principle-card">
+      <div class="pc-num">⑦</div>
+      <div class="pc-body">
+        <h3>模型表現的量化指標</h3>
+        <p>以量化數據呈現模型效能，包含靈敏度、特異性、陽性預測值、陰性預測值、AUC-ROC、F1分數等統計指標，並說明各指標之信賴區間。</p>
+        <div class="badge-row"><span class="badge badge-blue">靈敏度／特異性</span><span class="badge badge-blue">AUC</span><span class="badge badge-blue">信賴區間</span></div>
+      </div>
+    </div>
+    <div class="principle-card">
+      <div class="pc-num">⑧</div>
+      <div class="pc-body">
+        <h3>AI 實施與使用的持續維護</h3>
+        <p>說明系統上線後的監控機制、效能追蹤頻率、異常警示流程，以及負責維護之單位、人員職責與問題回報管道。</p>
+        <div class="badge-row"><span class="badge badge-blue">持續監控</span><span class="badge badge-blue">效能追蹤</span><span class="badge badge-blue">維護責任</span></div>
+      </div>
+    </div>
+    <div class="principle-card">
+      <div class="pc-num">⑨</div>
+      <div class="pc-body">
+        <h3>更新和持續驗證或公平性評估計畫</h3>
+        <p>載明模型定期更新的頻率與觸發條件、持續驗證的執行排程，以及公平性重新評估的計畫，確保系統長期維持安全、有效且公平。</p>
+        <div class="badge-row"><span class="badge badge-green">定期更新</span><span class="badge badge-green">持續驗證</span><span class="badge badge-green">公平性評估</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body></html>

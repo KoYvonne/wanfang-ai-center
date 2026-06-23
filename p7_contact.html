@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>聯繫窗口 — 負責任AI執行中心</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+.contact-main{background:linear-gradient(135deg,var(--blue-dark),var(--blue));border-radius:20px;padding:40px;color:#fff}
+.contact-main h3{font-size:19px;font-weight:700;color:#7DD3C8;margin-bottom:24px}
+.ci-row{display:flex;align-items:flex-start;gap:14px;margin-bottom:20px}
+.ci-icon{width:36px;height:36px;background:rgba(255,255,255,.12);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.ci-label{font-size:10.5px;opacity:.6;letter-spacing:1px;margin-bottom:3px}
+.ci-value{font-size:14px;font-weight:500}
+.hours-card{background:var(--white);border:1.5px solid var(--border);border-radius:20px;padding:36px}
+.hours-card h3{font-size:18px;font-weight:700;color:var(--blue-dark);margin-bottom:20px}
+.hour-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--border);font-size:14px}
+.hour-row:last-child{border-bottom:none}
+.hour-day{color:var(--text-mid)}
+.hour-time{font-weight:600;color:var(--blue-dark)}
+.hour-time.closed{color:#999;font-weight:400}
+.qr-box{margin-top:22px;background:var(--blue-light);border-radius:12px;padding:16px;text-align:center;font-size:13px;color:var(--blue-dark)}
+.faq-item{border:1.5px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:10px}
+.faq-q{padding:16px 20px;font-size:14px;font-weight:600;color:var(--blue-dark);cursor:pointer;display:flex;justify-content:space-between;align-items:center;background:var(--white)}
+.faq-q:hover{background:var(--blue-light)}
+.faq-a{padding:14px 20px;font-size:13.5px;color:var(--text-mid);background:#F8FAFD;line-height:1.75;display:none}
+.faq-a.open{display:block}
+</style>
+</head>
+<body>
+<script src="nav.js"></script>
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="page-breadcrumb"><a href="index.html">首頁</a><span>›</span>聯繫窗口</div>
+    <div class="page-num-badge">06 · CONTACT</div>
+    <h1>📞 單一洽案窗口及聯繫方式</h1>
+    <p>所有AI系統導入申請、諮詢及進度查詢，請洽單一服務窗口，由專責人員為您服務。</p>
+  </div>
+</div>
+<div class="page-body">
+  <div class="card-grid-2">
+    <div class="contact-main">
+      <h3>📍 單一服務窗口</h3>
+      <div class="ci-row"><div class="ci-icon">👤</div><div><div class="ci-label">窗口負責人</div><div class="ci-value">黃蕾 研究助理</div></div></div>
+      <div class="ci-row"><div class="ci-icon">📞</div><div><div class="ci-label">聯絡電話</div><div class="ci-value">02-2930-7930 分機 8917</div></div></div>
+      <div class="ci-row"><div class="ci-icon">✉️</div><div><div class="ci-label">電子郵件</div><div class="ci-value">115049@w.tmu.edu.tw</div></div></div>
+      <div class="ci-row"><div class="ci-icon">📍</div><div><div class="ci-label">辦公室位置</div><div class="ci-value" style="white-space:pre-line">台北市文山區興隆路三段111號
+5A樓 資訊室辦公室（健康台灣深耕計畫 / 負責任AI執行中心）</div></div></div>
+      <div class="ci-row"><div class="ci-icon">🌐</div><div><div class="ci-label">線上申請系統</div><div class="ci-value">respai.mohw.gov.tw/RAI</div></div></div>
+    </div>
+    <div class="hours-card">
+      <h3>🕐 服務時間</h3>
+      <div class="hour-row"><span class="hour-day">星期一</span><span class="hour-time">09:00 – 17:00</span></div>
+      <div class="hour-row"><span class="hour-day">星期二</span><span class="hour-time">09:00 – 17:00</span></div>
+      <div class="hour-row"><span class="hour-day">星期三</span><span class="hour-time">09:00 – 17:00</span></div>
+      <div class="hour-row"><span class="hour-day">星期四</span><span class="hour-time">09:00 – 17:00</span></div>
+      <div class="hour-row"><span class="hour-day">星期五</span><span class="hour-time">09:00 – 17:00</span></div>
+      <div class="hour-row"><span class="hour-day">星期六、日</span><span class="hour-time closed">休息（緊急事項請來信）</span></div>
+      <div class="qr-box">
+        <a href="https://forms.gle/DSKPMRMDetVJEdid9" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
+          📝 點選此處開啟線上申請表單
+          <small style="color:var(--text-light);margin-top:4px;display:block">forms.gle/DSKPMRMDetVJEdid9</small>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-divider"></div>
+  <div class="sec-label">常見問題</div>
+  <h2 class="sec-title">FAQ 常見問答</h2>
+  <div style="margin-top:24px">
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">申請審查需要多久時間？<span>＋</span></div><div class="faq-a">自收到完整申請文件起，原則上14個工作日內完成三軌審查並通知結果。若需補件，補件完成後重新計算審查時限。</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">申請前需要準備哪些文件？<span>＋</span></div><div class="faq-a">需備妥：AI系統技術文件/說明書、供應商資安/合規認證、TFDA核可文件（如有）、個資保護影響評估（DPIA）、訓練資料來源說明、效能指標說明文件等。</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">審查不通過可以重新申請嗎？<span>＋</span></div><div class="faq-a">可以。委員會出具不通過通知時，會附上具體需改善事項。申請人依意見修正後，可重新提出申請，補件後不收取額外費用。</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">使用許可核發後有效期限多久？<span>＋</span></div><div class="faq-a">使用許可有效期限依核准函載明，通常為一年。效期屆滿前30天需提出展延申請，並提交當期監管追蹤報告供審核。</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">哪些AI系統不需要申請？<span>＋</span></div><div class="faq-a">目前本院規定所有AI醫療輔助系統，無論是院外廠商提供或院內部級單位開發，均需依本辦法完成申請審查後方可正式使用。</div></div>
+  </div>
+</div>
+<script>
+function toggleFaq(el){
+  const a=el.nextElementSibling;
+  const icon=el.querySelector('span');
+  a.classList.toggle('open');
+  icon.textContent=a.classList.contains('open')?'－':'＋';
+}
+</script>
+</body></html>
