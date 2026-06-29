@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>臨床AI取證驗證中心暨AI影響性研究中心 — 臺北醫學大學 萬芳醫院</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+/* Tab switch */
+.center-tabs { display:flex; gap:0; margin-bottom:36px; border-bottom:3px solid var(--border); }
+.center-tab {
+  padding:14px 28px; font-size:16px; font-weight:700; cursor:pointer;
+  color:var(--text-mid); border-bottom:3px solid transparent; margin-bottom:-3px;
+  transition:all .2s; user-select:none;
+}
+.center-tab:hover { color:var(--blue); background:var(--blue-light); }
+.center-tab.active { color:var(--blue); border-bottom-color:var(--blue); }
+
+/* Sidebar + Content layout */
+.centers-wrap { display:flex; gap:28px; }
+.centers-sidebar { width:240px; flex-shrink:0; }
+.centers-sidebar-box { background:var(--white); border:1.5px solid var(--border); border-radius:14px; overflow:hidden; position:sticky; top:80px; }
+.centers-sidebar-header { background:var(--blue-dark); color:#fff; padding:14px 18px; font-size:15px; font-weight:700; }
+.centers-sidebar-box a {
+  display:block; padding:11px 18px; color:var(--text-mid); font-size:14px;
+  border-bottom:1px solid var(--border); cursor:pointer; text-decoration:none; transition:all .15s;
+}
+.centers-sidebar-box a:hover { background:var(--blue-light); color:var(--blue); }
+.centers-sidebar-box a.active { background:var(--blue-light); color:var(--blue); font-weight:700; border-left:3px solid var(--blue); padding-left:15px; }
+.centers-sidebar-box a:last-child { border-bottom:none; }
+.centers-content { flex:1; min-width:0; }
+
+/* Content sections */
+.c-section { display:none; }
+.c-section.active { display:block; }
+.c-section h2 { font-size:22px; font-weight:900; color:var(--blue-dark); margin-bottom:20px; padding-bottom:12px; border-bottom:2px solid var(--blue-light); }
+.c-section h3 { font-size:16px; font-weight:700; color:var(--blue); margin:24px 0 10px; padding-left:12px; border-left:3px solid var(--blue-mid); }
+.c-section p { line-height:1.85; margin-bottom:14px; color:var(--text-mid); font-size:14.5px; }
+.c-section ul, .c-section ol { margin:10px 0 14px 24px; line-height:1.85; font-size:14.5px; color:var(--text-mid); }
+.c-section li { margin-bottom:4px; }
+
+/* Info cards */
+.info-card { background:var(--blue-light); border-left:4px solid var(--blue); padding:18px 22px; border-radius:0 14px 14px 0; margin:16px 0; }
+.info-card h3 { border-left:none; padding-left:0; margin-top:0; }
+.info-card.warning { background:#FEF3D7; border-left-color:var(--gold); }
+.info-card p, .info-card li { color:var(--text-mid); }
+
+/* Table */
+.data-table { width:100%; border-collapse:collapse; margin:14px 0; font-size:14px; }
+.data-table th { background:var(--blue-dark); color:#fff; padding:10px 14px; text-align:left; font-weight:500; }
+.data-table td { padding:10px 14px; border-bottom:1px solid var(--border); color:var(--text-mid); }
+.data-table tr:nth-child(even) { background:var(--blue-light); }
+.data-table tr:hover { background:#d0e4f5; }
+
+/* Tags */
+.tag { display:inline-block; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:500; }
+.tag-blue { background:var(--blue-light); color:var(--blue); }
+.tag-green { background:var(--accent-light); color:#0A6E4F; }
+.tag-orange { background:#FEF3D7; color:#7A5B0A; }
+
+/* Flow */
+.flow-steps { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:8px; margin:20px 0; }
+.flow-step { background:var(--blue); color:#fff; padding:12px 18px; border-radius:10px; font-size:13px; font-weight:600; text-align:center; min-width:100px; }
+.flow-arrow { font-size:22px; color:var(--blue); font-weight:bold; }
+
+/* Timeline */
+.timeline { position:relative; padding-left:28px; margin:18px 0; }
+.timeline::before { content:""; position:absolute; left:7px; top:0; bottom:0; width:3px; background:var(--blue-light); }
+.timeline-item { position:relative; margin-bottom:22px; }
+.timeline-item::before { content:""; position:absolute; left:-25px; top:4px; width:13px; height:13px; background:var(--blue); border-radius:50%; border:3px solid var(--blue-light); }
+.timeline-item h4 { color:var(--blue); margin-bottom:4px; font-size:15px; font-weight:700; }
+.timeline-item p { font-size:14px; color:var(--text-mid); margin-bottom:0; }
+
+/* Member & Alliance */
+.member-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:14px; margin:16px 0; }
+.member-card { background:var(--bg); border-radius:12px; padding:18px; text-align:center; border:1.5px solid var(--border); }
+.member-card:hover { border-color:var(--blue); }
+.member-card .avatar { width:52px; height:52px; background:var(--blue-light); border-radius:50%; margin:0 auto 10px; display:flex; align-items:center; justify-content:center; font-size:22px; color:var(--blue); font-weight:700; }
+.member-card .name { font-weight:700; color:var(--text); font-size:14px; }
+.member-card .role { font-size:12px; color:var(--text-light); margin-top:2px; }
+
+.alliance-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:14px; margin:16px 0; }
+.alliance-item { background:var(--bg); border:1.5px solid var(--border); border-radius:12px; padding:16px; display:flex; align-items:center; gap:12px; }
+.alliance-item:hover { border-color:var(--blue); }
+.alliance-item .badge { width:44px; height:44px; background:var(--blue-dark); border-radius:8px; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:15px; flex-shrink:0; }
+
+.contact-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; margin:16px 0; }
+.contact-card { background:var(--bg); border-radius:12px; padding:22px; border:1.5px solid var(--border); }
+.contact-card h4 { color:var(--blue); margin-bottom:10px; font-size:15px; font-weight:700; }
+.contact-card p { font-size:14px; line-height:1.8; margin-bottom:2px; }
+
+/* FAQ */
+.faq-item { border:1.5px solid var(--border); border-radius:10px; margin-bottom:10px; overflow:hidden; }
+.faq-question { padding:14px 18px; background:var(--bg); cursor:pointer; font-weight:700; color:var(--text); display:flex; justify-content:space-between; align-items:center; user-select:none; font-size:14px; }
+.faq-question:hover { background:var(--blue-light); }
+.faq-question::after { content:"+"; font-size:18px; color:var(--blue); font-weight:bold; }
+.faq-item.open .faq-question::after { content:"\2212"; }
+.faq-answer { display:none; padding:14px 18px; line-height:1.85; color:var(--text-mid); font-size:14px; border-top:1px solid var(--border); }
+.faq-item.open .faq-answer { display:block; }
+
+@media (max-width:768px) {
+  .centers-wrap { flex-direction:column; }
+  .centers-sidebar { width:100%; }
+  .centers-sidebar-box { position:static; }
+  .flow-steps { flex-direction:column; }
+  .flow-arrow { transform:rotate(90deg); }
+  .center-tabs { overflow-x:auto; }
+}
+</style>
+</head>
+<body>
+<script src="nav.js"></script>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="page-breadcrumb"><a href="index.html">首頁</a><span>›</span>臨床AI取證驗證中心暨AI影響性研究中心</div>
+    <div class="page-num-badge">09 · CENTERS</div>
+    <h1>臨床AI取證驗證中心暨AI影響性研究中心</h1>
+    <p>萬芳醫院與三軍總醫院合作，推動智慧醫療器材臨床驗證與AI影響性研究</p>
+  </div>
+</div>
+
+<div class="page-body">
+
+<!-- Tab Switch -->
+<div class="center-tabs">
+  <div class="center-tab active" data-center="verification">臨床AI取證驗證中心</div>
+  <div class="center-tab" data-center="impact">AI影響性研究中心</div>
+</div>
+
+<div class="centers-wrap">
+
+<!-- === Sidebar === -->
+<aside class="centers-sidebar">
+  <div class="centers-sidebar-box" id="sidebar-verification">
+    <div class="centers-sidebar-header">臨床AI取證驗證中心</div>
+    <a class="active" data-page="v-intro">中心介紹</a>
+    <a data-page="v-about">壹、中心簡介與公告專區</a>
+    <a data-page="v-committee">貳、跨院管理委員會</a>
+    <a data-page="v-services">參、服務項目與問答集</a>
+    <a data-page="v-apply">肆、申請流程與入口網站</a>
+    <a data-page="v-alliance">伍、聯盟成員</a>
+    <a data-page="v-coirb">陸、Co-IRB</a>
+    <a data-page="v-contact">柒、聯絡我們</a>
+  </div>
+  <div class="centers-sidebar-box" id="sidebar-impact" style="display:none;">
+    <div class="centers-sidebar-header">AI影響性研究中心</div>
+    <a class="active" data-page="i-intro">中心介紹</a>
+    <a data-page="i-about">壹、中心簡介與公告專區</a>
+    <a data-page="i-committee">貳、跨院管理委員會</a>
+    <a data-page="i-services">參、服務項目與問答集</a>
+    <a data-page="i-apply">肆、申請流程與入口網站</a>
+    <a data-page="i-alliance">伍、聯盟成員</a>
+    <a data-page="i-coirb">陸、Co-IRB</a>
+    <a data-page="i-trials">柒、臨床試驗成果</a>
+    <a data-page="i-cases">捌、臨床應用實際案例</a>
+    <a data-page="i-contact">玖、聯絡我們</a>
+  </div>
+</aside>
+
+<!-- === Content === -->
+<div class="centers-content">
+
+<!-- ====== 臨床AI取證驗證中心 ====== -->
+
+<div class="c-section active" id="v-intro">
+  <h2>臨床AI取證驗證中心</h2>
+  <p>許多人工智慧（AI）模型往往只能使用數百至上千筆的樣本數據進行訓練，但當這些模型實際應用於臨床場域時，準確率往往大幅下降。萬芳醫院與三軍總醫院合作，作為衛福部補助之臨床AI取證驗證中心聯盟成員，協助需要申請 TFDA 認證的 AI 模型進行臨床驗證，將智慧醫療科技產品順利通過查驗登記。驗證形式包括<strong>資料集中驗證</strong>與<strong>聯邦學習驗證</strong>兩種模式。本中心定位為<strong>常設醫院營運單位</strong>，非由商業機構營運，以確保公正性與資料安全。</p>
+  <h3>三大核心策略</h3>
+  <div class="info-card">
+    <h3 style="margin-top:0;border-left:none;padding-left:0">1. 跨體系跨層級醫院聯盟合作</h3>
+    <p>整合多家不同層級醫院（地區醫院和醫學中心）的醫學資料，形成驗證聯盟。組織多學科團隊，包括臨床學家、資訊人員、資料科學家、流行病學家等。需組建跨體系、跨層級醫院聯盟，確保驗證結果具外部效度與泛化能力。</p>
+  </div>
+  <div class="info-card">
+    <h3 style="margin-top:0;border-left:none;padding-left:0">2. 聯邦式學習平台架構驗證模式</h3>
+    <p>驗證形式分為資料集中驗證和聯邦學習驗證。聯邦學習允許多個機構在不共享資料的情況下協同訓練模型，優點包括保護隱私、遵守 GDPR 和 HIPAA 法規、提高模型泛化能力。聯邦學習平台採用 <strong>FLOWER</strong> 與 <strong>TensorFlow Federated</strong> 架構，支援 <strong>FedAvg</strong>、<strong>FedProx</strong>、<strong>SplitNN</strong> 等聚合演算法。</p>
+  </div>
+  <div class="info-card">
+    <h3 style="margin-top:0;border-left:none;padding-left:0">3. 採用 FHIR R4 標準打造跨院資料驗證資料庫</h3>
+    <p>建立跨醫院驗證資料庫，使用 FHIR R4（Fast Healthcare Interoperability Resources）標準，以 <strong>TW Core IG</strong>（台灣核心實作指引）為核心進行跨院資料串接與整合，建立電子病歷資料庫譯碼檢索字典。</p>
+  </div>
+  <h3>服務對象</h3>
+  <p>歡迎醫療器材製造商、AI 軟體開發商、學術研究單位及醫療機構，共同合作推動智慧醫療器材的開發與驗證。</p>
+</div>
+
+<div class="c-section" id="v-about">
+  <h2>壹、中心簡介與公告專區</h2>
+  <h3>中心簡介</h3>
+  <p>萬芳醫院臨床AI取證驗證中心成立於民國114年，隸屬於萬芳醫院數位醫療暨AI中心，與三軍總醫院臨床AI取證驗證中心合作，為衛福部補助之全國五家臨床AI取證驗證中心聯盟成員之一，共同推動智慧醫療器材之臨床驗證與取證工作。</p>
+  <p>本中心主要任務為協助新開發之智慧科技醫療器材（SaMD, Software as a Medical Device）成功申請 TFDA 查驗登記，提供從可行性評估、驗證計畫規劃到設計驗證的一站式服務。中心已建立使用國際 FHIR 標準的跨中心醫學資料庫及支援聯邦學習的 AI 訓練平台。</p>
+  <h3>申請醫院資格</h3>
+  <ul>
+    <li>需為醫院評鑑及教學醫院評鑑合格之<strong>醫學中心、區域醫院或地區醫院</strong></li>
+    <li>計畫主持人與主要成員需完成<strong>衛福部AI工作坊訓練課程</strong></li>
+    <li>需組建<strong>跨體系、跨層級醫院聯盟</strong>，確保驗證結果之外部效度</li>
+  </ul>
+  <h3>最新公告</h3>
+  <table class="data-table">
+    <thead><tr><th style="width:120px">日期</th><th>標題</th><th style="width:80px">類別</th></tr></thead>
+    <tbody>
+      <tr><td>2026/06/01</td><td>【公告】臨床AI取證驗證中心正式成立</td><td><span class="tag tag-blue">公告</span></td></tr>
+      <tr><td>2026/06/01</td><td>【活動】智慧醫療器材取證工作坊即將開辦</td><td><span class="tag tag-green">活動</span></td></tr>
+      <tr><td>2026/06/01</td><td>【公告】新增聯盟成員醫院合作簽約</td><td><span class="tag tag-blue">公告</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="c-section" id="v-committee">
+  <h2>貳、跨院管理委員會</h2>
+  <p>為確保臨床AI取證驗證之品質與公正性，本中心設立跨院管理委員會，邀請聯盟醫院代表及外部專家共同參與，監督驗證流程並提供專業建議。</p>
+  <h3>委員會組織</h3>
+  <div class="member-grid">
+    <div class="member-card"><div class="avatar">主</div><div class="name">（主任委員姓名）</div><div class="role">主任委員</div></div>
+    <div class="member-card"><div class="avatar">副</div><div class="name">（副主任委員姓名）</div><div class="role">副主任委員</div></div>
+    <div class="member-card"><div class="avatar">委</div><div class="name">（委員姓名）</div><div class="role">委員</div></div>
+    <div class="member-card"><div class="avatar">委</div><div class="name">（委員姓名）</div><div class="role">委員</div></div>
+    <div class="member-card"><div class="avatar">委</div><div class="name">（委員姓名）</div><div class="role">委員</div></div>
+    <div class="member-card"><div class="avatar">秘</div><div class="name">（執行秘書姓名）</div><div class="role">執行秘書</div></div>
+  </div>
+  <h3>委員會職責</h3>
+  <ul>
+    <li>審議臨床AI取證驗證相關政策與作業規範</li>
+    <li>監督各專案驗證進度與品質</li>
+    <li>協調跨院資源整合與合作事宜</li>
+    <li>審查驗證計畫與結果報告</li>
+  </ul>
+</div>
+
+<div class="c-section" id="v-services">
+  <h2>參、服務項目與問答集</h2>
+  <h3>服務項目</h3>
+  <table class="data-table">
+    <thead><tr><th>服務項目</th><th>說明</th></tr></thead>
+    <tbody>
+      <tr><td>可行性評估</td><td>評估智慧醫療器材產品之臨床驗證可行性，提供初步建議與規劃方向</td></tr>
+      <tr><td>驗證計畫規劃</td><td>協助撰寫符合 TFDA 要求之臨床驗證計畫書</td></tr>
+      <tr><td>設計驗證</td><td>執行臨床驗證試驗，包含資料收集、統計分析與報告撰寫</td></tr>
+      <tr><td>模型調適</td><td>依據驗證結果協助 AI 模型之調整與最佳化</td></tr>
+      <tr><td>法規諮詢</td><td>提供 TFDA/FDA/MDR 等國內外醫療器材法規諮詢服務</td></tr>
+      <tr><td>TFDA 查驗登記輔導</td><td>協助準備與提交 TFDA 查驗登記所需文件</td></tr>
+      <tr><td>聯邦學習平台</td><td>建立支援 FLOWER 與 TensorFlow Federated 之聯邦學習平台</td></tr>
+      <tr><td>FHIR 資料串接</td><td>透過 FHIR 以 TW Core IG 為核心進行跨院資料串接與整合</td></tr>
+      <tr><td>譯碼檢索字典</td><td>建立電子病歷資料庫譯碼檢索字典，統一跨院資料編碼標準</td></tr>
+      <tr><td>資料清理自動化工具</td><td>發展資料清理自動化工具，提升驗證資料品質與效率</td></tr>
+      <tr><td>Smart on FHIR 應用程式</td><td>協助建立符合 Smart on FHIR 規格之 AI 應用程式</td></tr>
+    </tbody>
+  </table>
+  <h3>常見問答</h3>
+  <div class="faq-item"><div class="faq-question">Q：什麼是智慧醫療器材（SaMD）？</div><div class="faq-answer">A：SaMD（Software as a Medical Device）是指以軟體本身作為醫療器材使用，不需依附於硬體醫療器材即可獨立運作，例如 AI 輔助診斷軟體、醫學影像分析軟體等。</div></div>
+  <div class="faq-item"><div class="faq-question">Q：申請臨床驗證需要多長時間？</div><div class="faq-answer">A：依據產品複雜度與驗證範圍而異，一般而言從建立新案到完成驗證約需 6-12 個月。本中心將依個案評估後提供更精確的時程規劃。</div></div>
+  <div class="faq-item"><div class="faq-question">Q：費用如何計算？</div><div class="faq-answer">A：本中心採分階段收費（含管理費），依序為建立新案、可行性審查、驗證計畫規劃、設計驗證及追蹤結案各階段計費。</div></div>
+  <div class="faq-item"><div class="faq-question">Q：哪些類型的產品可以申請驗證？</div><div class="faq-answer">A：凡屬智慧科技醫療器材軟體產品（SaMD），包含但不限於 AI 輔助診斷、醫學影像分析、臨床決策支援系統等，皆可向本中心提出申請。</div></div>
+  <div class="faq-item"><div class="faq-question">Q：聯邦學習和資料集中驗證有什麼不同？</div><div class="faq-answer">A：聯邦學習適合資料同質性較高的跨中心驗證（如影像資料、實驗室結果等高度結構化資料）。資料集中驗證適合異質性較高的資料（如病例或自然語言處理應用）。</div></div>
+  <div class="faq-item"><div class="faq-question">Q：FHIR 標準是什麼？</div><div class="faq-answer">A：FHIR（Fast Healthcare Interoperability Resources）由國際 HL7 協會訂立，是21世紀首個為醫療資料交換建立的標準，目前也是台灣推動全國電子病歷標準化所採用的標準。</div></div>
+</div>
+
+<div class="c-section" id="v-apply">
+  <h2>肆、申請流程與入口網站</h2>
+  <h3>一、申請流程</h3>
+  <p>本中心可以協助新開發的智慧科技醫療器材成功申請查驗登記，申請單位需先向 TFDA 產品輔導小組申請諮詢，再依 TFDA 建議至驗證中心申請驗證，流程如下：</p>
+  <div class="flow-steps">
+    <div class="flow-step">向TFDA產品<br>輔導小組申請</div><div class="flow-arrow">&#8594;</div>
+    <div class="flow-step">依TFDA建議<br>至驗證中心申請</div><div class="flow-arrow">&#8594;</div>
+    <div class="flow-step">選擇驗證形式<br>(聯邦學習/資料集中)</div><div class="flow-arrow">&#8594;</div>
+    <div class="flow-step">執行驗證</div><div class="flow-arrow">&#8594;</div>
+    <div class="flow-step">產出標準化<br>驗證報告</div>
+  </div>
+  <div class="info-card">並視需要進行<strong>模型調適</strong>。驗證結果不佳時，中心會提供部分去識別資料協助申請單位提升模型性能，進行再驗證。本中心採取<strong>分階段收費</strong>（含管理費）。</div>
+  <h3>二、服務申請流程說明</h3>
+  <div class="timeline">
+    <div class="timeline-item"><h4>Step 1：建立新案</h4><p>申請 TFDA 諮詢輔導。至臨床AI取證驗證中心申請入口網站申請新案（第一次申請需註冊帳號）。</p></div>
+    <div class="timeline-item"><h4>Step 2：可行性審查</h4><p>由本中心專業團隊評估產品之臨床驗證可行性，包含技術成熟度、法規要求、臨床需求等面向。</p></div>
+    <div class="timeline-item"><h4>Step 3：驗證計畫規劃</h4><p>依據可行性審查結果，規劃臨床驗證計畫，包含驗證方法、樣本數估算、統計分析策略等。</p></div>
+    <div class="timeline-item"><h4>Step 4：設計驗證</h4><p>執行臨床驗證試驗，收集臨床數據並進行統計分析，產出驗證報告。</p></div>
+    <div class="timeline-item"><h4>Step 5：追蹤結案</h4><p>完成驗證後進行追蹤管理，確保產品持續符合法規要求，協助後續 TFDA 查驗登記申請。</p></div>
+  </div>
+  <h3>三、入口網站</h3>
+  <div class="info-card warning"><strong>臨床AI取證驗證中心申請入口網站：</strong><br><a href="#">（請填入萬芳醫院申請入口網站連結）</a><br>第一次申請需先註冊帳號</div>
+  <h3>四、相關附件下載</h3>
+  <ul>
+    <li>諮詢輔導案件申請表（待上傳）</li>
+    <li>醫療器材專案諮詢輔導案件申請表（待上傳）</li>
+    <li>各方案收費價格表（待上傳）</li>
+  </ul>
+</div>
+
+<div class="c-section" id="v-alliance">
+  <h2>伍、聯盟成員</h2>
+  <p>衛福部資訊處於全國補助五家醫學中心建立臨床AI取證驗證中心，涵蓋聯邦學習平台、跨體系醫院聯盟合作及 FHIR 標準資料驗證資料庫。</p>
+  <h3>全國臨床AI取證驗證中心</h3>
+  <div class="alliance-grid">
+    <div class="alliance-item"><div class="badge">高長</div><div><div class="name">高雄長庚紀念醫院</div><div class="desc">驗證中心</div></div></div>
+    <div class="alliance-item"><div class="badge">三總</div><div><div class="name">三軍總醫院</div><div class="desc">驗證中心（主導合作）</div></div></div>
+    <div class="alliance-item"><div class="badge">中榮</div><div><div class="name">臺中榮民總醫院</div><div class="desc">驗證中心</div></div></div>
+    <div class="alliance-item"><div class="badge">亞東</div><div><div class="name">亞東紀念醫院</div><div class="desc">驗證中心</div></div></div>
+    <div class="alliance-item"><div class="badge">萬芳</div><div><div class="name">萬芳醫院</div><div class="desc">聯盟成員（與三總合作）</div></div></div>
+  </div>
+  <h3>計畫團隊與顧問</h3>
+  <table class="data-table">
+    <thead><tr><th>職稱</th><th>姓名</th><th>單位</th></tr></thead>
+    <tbody>
+      <tr><td>計畫主持人</td><td>陳登偉</td><td>三軍總醫院 資訊副院長</td></tr>
+      <tr><td>共同主持人</td><td>林錦生</td><td>三軍總醫院 心臟內科</td></tr>
+      <tr><td>協同主持人</td><td>柯帆芸</td><td>萬芳醫院 研究護理師</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="c-section" id="v-coirb">
+  <h2>陸、跨院聯合臨床研究倫理審查 (CIRB / Co-IRB)</h2>
+  <p>為簡化跨院臨床試驗的倫理審查流程，本中心採用 <strong>CIRB（Central Institutional Review Board，中央倫理審查委員會）</strong>架構，跨院倫理審查使用 <strong>c-IRB 送審機制</strong>。</p>
+  <h3>TMU-JIRB 簡介</h3>
+  <div class="info-card">
+    <p>萬芳醫院之 IRB 審查由<strong>臺北醫學大學聯合人體研究倫理委員會（TMU-JIRB）</strong>負責。TMU-JIRB 已建立 <strong>33 份標準作業程序文件（SOP）</strong>。</p>
+    <p style="margin-top:8px"><strong>聯絡電話：</strong>02-6620-2589<br>
+    <strong>E-mail：</strong><a href="mailto:ohr@tmu.edu.tw">ohr@tmu.edu.tw</a><br>
+    <strong>網站：</strong><a href="https://ohr.tmu.edu.tw" target="_blank">https://ohr.tmu.edu.tw</a></p>
+  </div>
+  <h3>審查流程</h3>
+  <div class="flow-steps">
+    <div class="flow-step">主審醫院<br>送審</div><div class="flow-arrow">&#8594;</div>
+    <div class="flow-step">CIRB<br>審查</div><div class="flow-arrow">&#8594;</div>
+    <div class="flow-step">各院<br>確認採納</div><div class="flow-arrow">&#8594;</div>
+    <div class="flow-step">核發<br>審查證明</div>
+  </div>
+</div>
+
+<div class="c-section" id="v-contact">
+  <h2>柒、聯絡我們</h2>
+  <div class="contact-grid">
+    <div class="contact-card">
+      <h4>萬芳醫院 臨床AI取證驗證中心</h4>
+      <p><strong>地址：</strong>116079 台北市文山區興隆路三段111號</p>
+      <p><strong>承辦人員：</strong>柯帆芸</p>
+      <p><strong>職稱：</strong>研究護理師</p>
+      <p><strong>電話：</strong>0958-785-763</p>
+      <p><strong>E-mail：</strong>115039@w.tmu.edu.tw</p>
+    </div>
+  </div>
+  <h3>交通資訊</h3>
+  <p><strong>捷運：</strong>搭乘捷運文湖線至萬芳醫院站，由1號出口即達。</p>
+  <p><strong>公車：</strong>搭乘公車至萬芳醫院站，步行約3分鐘即達。</p>
+</div>
+
+<!-- ====== AI影響性研究中心 ====== -->
+
+<div class="c-section" id="i-intro">
+  <h2>AI影響性研究中心</h2>
+  <p>隨著 AI 在臨床診斷應用日益普及，目前台灣已有<strong>三十多個臨床AI項目獲得 TFDA 許可證</strong>，然而許可證核發不代表健保給付保證，AI 臨床效益仍缺乏嚴格科學驗證，影響保險給付決策。</p>
+  <p>萬芳醫院與三軍總醫院合作，作為衛福部補助之AI影響性研究中心聯盟成員，致力於建立實證智慧醫療應用與醫療科技評估的基礎。本中心<strong>對接健保署，成立單一窗口</strong>，簡化行政流程，並透過<strong>跨體系、跨層級臨床試驗中心聯盟</strong>進行 AI 臨床試驗。</p>
+  <h3>核心策略：隨機臨床試驗設計</h3>
+  <div class="info-card"><h3 style="margin-top:0;border-left:none;padding-left:0">1. 對照前後試驗（CBAT）</h3><p>比較介入前後結果，設有對照組檢驗介入效果。</p></div>
+  <div class="info-card"><h3 style="margin-top:0;border-left:none;padding-left:0">2. 群體隨機對照試驗（CRCT）</h3><p>將整個群體（醫院或診所）隨機分配，減少交叉污染，並更真實地模擬實際應用情況。</p></div>
+  <div class="info-card"><h3 style="margin-top:0;border-left:none;padding-left:0">3. 階梯楔形務實對照試驗</h3><p>各群體於不同時間點轉換到介入組，適合新技術實施，允許所有參與單位最終都能接收介入。</p></div>
+</div>
+
+<div class="c-section" id="i-about">
+  <h2>壹、中心簡介與公告專區</h2>
+  <h3>中心簡介</h3>
+  <p>AI影響性研究中心專注於研究人工智慧技術導入臨床場域後所產生的各面向影響，由醫學中心組織聯盟進行臨床試驗設計、執行與分析，避免將核心系統與患者資料交由商業 CRO 執行，以降低資安與隱私風險。</p>
+  <h3>申請資格與團隊組成</h3>
+  <div class="info-card">
+    <p><strong>申請資格：</strong>醫院評鑑優等以上、醫學中心或區域醫院，需跨體系三家醫院以上組建聯盟。</p>
+    <p style="margin-top:8px"><strong>團隊組成需求：</strong></p>
+    <ul style="margin-top:4px">
+      <li>副院長以上擔任計畫主持人（PI）</li>
+      <li>醫療資訊室主任</li>
+      <li>AI 醫療資訊長（需具醫師背景）</li>
+      <li>臨床試驗中心主任</li>
+      <li>資料科學家</li>
+      <li>流行病學家或生物統計學家</li>
+      <li>醫療經濟學家</li>
+    </ul>
+  </div>
+  <h3>最新公告</h3>
+  <table class="data-table">
+    <thead><tr><th style="width:120px">日期</th><th>標題</th><th style="width:80px">類別</th></tr></thead>
+    <tbody>
+      <tr><td>2026/06/01</td><td>【公告】AI影響性研究中心正式成立</td><td><span class="tag tag-blue">公告</span></td></tr>
+      <tr><td>2026/06/01</td><td>【活動】AI影響性研究方法論工作坊</td><td><span class="tag tag-green">活動</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="c-section" id="i-committee">
+  <h2>貳、跨院管理委員會</h2>
+  <p>AI影響性研究中心設立跨院管理委員會，負責統籌研究計畫之規劃、執行與品質管控。</p>
+  <h3>計畫團隊</h3>
+  <table class="data-table">
+    <thead><tr><th>職稱</th><th>姓名</th><th>單位</th><th>專長</th></tr></thead>
+    <tbody>
+      <tr><td>計畫主持人</td><td>陳登偉</td><td>三軍總醫院 資訊副院長</td><td>數位醫療、AI醫療資訊</td></tr>
+      <tr><td>共同主持人</td><td>林錦生</td><td>三軍總醫院 心臟內科</td><td>AI心電圖、心血管醫學</td></tr>
+      <tr><td>協同主持人</td><td>柯帆芸</td><td>萬芳醫院 研究護理師</td><td>臨床試驗管理</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="c-section" id="i-services">
+  <h2>參、服務項目與問答集</h2>
+  <h3>服務項目</h3>
+  <table class="data-table">
+    <thead><tr><th>服務項目</th><th>說明</th></tr></thead>
+    <tbody>
+      <tr><td>對照前後試驗（CBAT）</td><td>比較 AI 介入前後結果，設有對照組檢驗介入效果</td></tr>
+      <tr><td>群體隨機對照試驗（CRCT）</td><td>將整個群體隨機分配，減少交叉污染，更真實模擬實際應用</td></tr>
+      <tr><td>階梯楔形務實對照試驗</td><td>各群體於不同時間點轉換到介入組，適合新技術實施</td></tr>
+      <tr><td>影響性評估</td><td>評估 AI 醫療器材導入臨床後對醫療品質、安全、效率之影響</td></tr>
+      <tr><td>健康經濟分析</td><td>提供 QALYs、蒙地卡羅模擬、ICER 分析等健康經濟評估服務</td></tr>
+    </tbody>
+  </table>
+  <h3>常見問答</h3>
+  <div class="faq-item"><div class="faq-question">Q：什麼是AI影響性研究？</div><div class="faq-answer">A：AI影響性研究是指系統性地評估人工智慧技術導入臨床醫療環境後，對醫療決策品質、病人預後、工作效率、成本及醫病關係等各面向所產生的影響。</div></div>
+  <div class="faq-item"><div class="faq-question">Q：為什麼需要進行AI影響性研究？</div><div class="faq-answer">A：目前 AI 臨床效益缺乏嚴格科學驗證，影響保險給付決策。透過嚴謹的隨機臨床試驗，提供實證數據支持 AI 醫療應用之政策制定與健保給付。</div></div>
+  <div class="faq-item"><div class="faq-question">Q：三種臨床試驗設計有何不同？</div><div class="faq-answer">A：CBAT（對照前後試驗）適合初步評估；CRCT（群體隨機對照試驗）將整個群體隨機分配，減少交叉污染；階梯楔形試驗讓各單位在不同時間點轉換到介入組，適合新技術逐步推廣。</div></div>
+</div>
+
+<div class="c-section" id="i-apply">
+  <h2>肆、申請流程與入口網站</h2>
+  <h3>研究合作申請流程</h3>
+  <div class="flow-steps">
+    <div class="flow-step">產品取證</div><div class="flow-arrow">&#8594;</div>
+    <div class="flow-step">健保署諮詢</div><div class="flow-arrow">&#8594;</div>
+    <div class="flow-step">影響性研究<br>中心申請</div><div class="flow-arrow">&#8594;</div>
+    <div class="flow-step">臨床試驗<br>設計</div><div class="flow-arrow">&#8594;</div>
+    <div class="flow-step">倫理委員會<br>申請</div><div class="flow-arrow">&#8594;</div>
+    <div class="flow-step">執行試驗</div><div class="flow-arrow">&#8594;</div>
+    <div class="flow-step">統計分析<br>與報告</div><div class="flow-arrow">&#8594;</div>
+    <div class="flow-step">醫療經濟<br>評估</div>
+  </div>
+  <div class="info-card warning"><strong>入口網站：</strong><a href="#">（請填入申請入口網站連結）</a><br>或洽本中心承辦人員</div>
+</div>
+
+<div class="c-section" id="i-alliance">
+  <h2>伍、聯盟成員</h2>
+  <p>衛福部資訊處補助五家醫學中心建立AI影響性研究中心。</p>
+  <h3>全國AI影響性研究中心（五大示範醫院）</h3>
+  <div class="alliance-grid">
+    <div class="alliance-item"><div class="badge">北榮</div><div><div class="name">臺北榮民總醫院</div><div class="desc">示範醫院</div></div></div>
+    <div class="alliance-item"><div class="badge">台大</div><div><div class="name">國立臺灣大學醫學院附設醫院</div><div class="desc">示範醫院</div></div></div>
+    <div class="alliance-item"><div class="badge">中榮</div><div><div class="name">臺中榮民總醫院</div><div class="desc">示範醫院</div></div></div>
+    <div class="alliance-item"><div class="badge">成大</div><div><div class="name">國立成功大學醫學院附設醫院</div><div class="desc">示範醫院</div></div></div>
+    <div class="alliance-item"><div class="badge">三總</div><div><div class="name">三軍總醫院</div><div class="desc">示範醫院（主導合作）</div></div></div>
+    <div class="alliance-item"><div class="badge">萬芳</div><div><div class="name">萬芳醫院</div><div class="desc">聯盟成員（與三總合作）</div></div></div>
+  </div>
+</div>
+
+<div class="c-section" id="i-coirb">
+  <h2>陸、Co-IRB</h2>
+  <p>AI影響性研究中心採用 <strong>CIRB</strong> 架構，跨院倫理審查使用 <strong>c-IRB 送審機制</strong>。</p>
+  <div class="info-card">
+    <p>萬芳醫院之 IRB 審查由<strong>臺北醫學大學聯合人體研究倫理委員會（TMU-JIRB）</strong>負責。</p>
+    <p style="margin-top:8px"><strong>聯絡電話：</strong>02-6620-2589<br>
+    <strong>E-mail：</strong><a href="mailto:ohr@tmu.edu.tw">ohr@tmu.edu.tw</a><br>
+    <strong>網站：</strong><a href="https://ohr.tmu.edu.tw" target="_blank">https://ohr.tmu.edu.tw</a></p>
+  </div>
+  <div class="flow-steps">
+    <div class="flow-step">主審醫院<br>送審</div><div class="flow-arrow">&#8594;</div>
+    <div class="flow-step">CIRB<br>審查</div><div class="flow-arrow">&#8594;</div>
+    <div class="flow-step">各院<br>確認採納</div><div class="flow-arrow">&#8594;</div>
+    <div class="flow-step">核發<br>審查證明</div>
+  </div>
+</div>
+
+<div class="c-section" id="i-trials">
+  <h2>柒、臨床試驗成果</h2>
+  <table class="data-table">
+    <thead><tr><th>計畫名稱</th><th>研究類型</th><th>合作醫院</th><th>狀態</th></tr></thead>
+    <tbody>
+      <tr><td>探討論質計酬支付制度下人工智慧心電圖於ST區段上升心肌梗塞管理之影響的隨機臨床試驗</td><td>隨機臨床試驗（RCT）</td><td>三總、高雄長庚、萬芳</td><td><span class="tag tag-green">進行中</span></td></tr>
+      <tr><td>心電圖人工智慧分析系統判一年內死亡風險</td><td>多中心回溯性研究</td><td>三總、高雄長庚、萬芳</td><td><span class="tag tag-green">進行中</span></td></tr>
+      <tr><td>AI輔助心電圖系統於急診非典型阻塞性心肌梗塞病患之辨識與風險分類</td><td>跨院驗證</td><td>三總、萬芳、Rochester大學</td><td><span class="tag tag-green">進行中</span></td></tr>
+      <tr><td>深度學習於居家心電圖之智慧監測與分析系統</td><td>技轉／認證申請</td><td>三總、廣達電腦</td><td><span class="tag tag-orange">認證申請中</span></td></tr>
+      <tr><td>人工智慧腹部電腦斷層輔助診斷軟體判讀氣腹風險</td><td>前瞻性臨床驗證</td><td>萬芳、亞東</td><td><span class="tag tag-orange">IRB審查中</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="c-section" id="i-cases">
+  <h2>捌、臨床應用實際案例</h2>
+  <div class="info-card">
+    <h3 style="margin-top:0;border-left:none;padding-left:0">案例一：AI心電圖於STEMI管理之隨機臨床試驗</h3>
+    <p><strong>應用領域：</strong>急診心臟科 — ST區段上升心肌梗塞（STEMI）管理</p>
+    <p><strong>AI技術：</strong>人工智慧心電圖分析系統，自動辨識STEMI並啟動心導管室流程</p>
+    <p><strong>研究設計：</strong>多中心隨機臨床試驗（RCT），比較AI介入組與傳統流程組在論質計酬（P4P）制度下的表現，主要結局指標為 Door-to-Wire（D-to-W）時間</p>
+    <p><strong>合作醫院：</strong>三軍總醫院、高雄長庚紀念醫院、萬芳醫院</p>
+    <p><strong>主持人：</strong>林錦生 醫師</p>
+  </div>
+  <div class="info-card">
+    <h3 style="margin-top:0;border-left:none;padding-left:0">案例二：AI心電圖預測一年內死亡風險</h3>
+    <p><strong>應用領域：</strong>心臟內科 — 死亡風險預測</p>
+    <p><strong>AI技術：</strong>心電圖人工智慧分析系統，透過12導程心電圖預測病患一年內全因死亡風險</p>
+    <p><strong>研究設計：</strong>多中心回溯性研究，涵蓋三軍總醫院、高雄長庚、萬芳醫院之病患資料進行模型訓練與外部驗證</p>
+    <p><strong>合作醫院：</strong>三軍總醫院、高雄長庚紀念醫院、萬芳醫院</p>
+  </div>
+  <div class="info-card">
+    <h3 style="margin-top:0;border-left:none;padding-left:0">案例三：AI輔助心電圖辨識急診非典型心肌梗塞</h3>
+    <p><strong>應用領域：</strong>急診醫學 — 阻塞性心肌梗塞（OMI）辨識</p>
+    <p><strong>AI技術：</strong>深度學習心電圖分析模型，辨識包含STEMI及非STEMI之阻塞性心肌梗塞，內部驗證 AUC 達 0.99</p>
+    <p><strong>研究設計：</strong>跨院外部驗證，規劃取得 TFDA 及 FDA 認證，與美國 University of Rochester 合作進行國際驗證</p>
+    <p><strong>合作醫院：</strong>三軍總醫院、萬芳醫院、University of Rochester</p>
+  </div>
+  <div class="info-card">
+    <h3 style="margin-top:0;border-left:none;padding-left:0">案例四：深度學習居家心電圖智慧監測系統</h3>
+    <p><strong>應用領域：</strong>居家醫療 — 心律不整、心衰竭、高血鉀篩檢</p>
+    <p><strong>AI技術：</strong>深度學習模型結合 Apple Watch 單導程心電圖，進行心房顫動、心衰竭及高血鉀遠端監測</p>
+    <p><strong>研究設計：</strong>技術轉移與認證申請，規劃申請 TFDA 及 FDA 智慧醫療器材認證，與廣達電腦合作技術移轉</p>
+    <p><strong>合作單位：</strong>三軍總醫院、廣達電腦</p>
+  </div>
+  <div class="info-card">
+    <h3 style="margin-top:0;border-left:none;padding-left:0">案例五：AI腹部電腦斷層輔助判讀氣腹風險</h3>
+    <p><strong>應用領域：</strong>急診放射科 — 腹部CT氣腹偵測</p>
+    <p><strong>AI技術：</strong>人工智慧腹部電腦斷層輔助診斷軟體，自動偵測游離氣體（氣腹），輔助急診醫師快速判讀</p>
+    <p><strong>研究設計：</strong>前瞻性臨床驗證，萬芳醫院 IRB 案號 2025-0612，產品來源為亞東紀念醫院開發</p>
+    <p><strong>合作醫院：</strong>萬芳醫院、亞東紀念醫院</p>
+  </div>
+</div>
+
+<div class="c-section" id="i-contact">
+  <h2>玖、聯絡我們</h2>
+  <div class="contact-grid">
+    <div class="contact-card">
+      <h4>萬芳醫院 AI影響性研究中心</h4>
+      <p><strong>地址：</strong>116079 台北市文山區興隆路三段111號</p>
+      <p><strong>承辦人員：</strong>柯帆芸</p>
+      <p><strong>職稱：</strong>研究護理師</p>
+      <p><strong>電話：</strong>0958-785-763</p>
+      <p><strong>E-mail：</strong>115039@w.tmu.edu.tw</p>
+    </div>
+  </div>
+</div>
+
+</div><!-- centers-content -->
+</div><!-- centers-wrap -->
+</div><!-- page-body -->
+
+<script>
+(function(){
+  const tabs = document.querySelectorAll('.center-tab');
+  const sV = document.getElementById('sidebar-verification');
+  const sI = document.getElementById('sidebar-impact');
+  const sections = document.querySelectorAll('.c-section');
+
+  function showPage(id) {
+    sections.forEach(s => s.classList.remove('active'));
+    const t = document.getElementById(id);
+    if (t) t.classList.add('active');
+    document.querySelectorAll('.centers-sidebar-box a').forEach(a => {
+      a.classList.toggle('active', a.dataset.page === id);
+    });
+    window.scrollTo({ top: 300, behavior: 'smooth' });
+  }
+
+  function switchCenter(c) {
+    tabs.forEach(t => t.classList.toggle('active', t.dataset.center === c));
+    if (c === 'verification') {
+      sV.style.display = ''; sI.style.display = 'none';
+      showPage('v-intro');
+    } else {
+      sV.style.display = 'none'; sI.style.display = '';
+      showPage('i-intro');
+    }
+  }
+
+  tabs.forEach(t => t.addEventListener('click', () => switchCenter(t.dataset.center)));
+  document.querySelectorAll('.centers-sidebar-box a[data-page]').forEach(a => {
+    a.addEventListener('click', e => { e.preventDefault(); showPage(a.dataset.page); });
+  });
+  document.querySelectorAll('.faq-question').forEach(q => {
+    q.addEventListener('click', () => q.parentElement.classList.toggle('open'));
+  });
+})();
+</script>
+
+</body>
+</html>

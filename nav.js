@@ -15,6 +15,7 @@ function injectNav() {
       <a class="nav-link" href="p6_process.html"><span class="nl-icon">📋</span>申請流程</a>
       <a class="nav-link" href="p7_contact.html"><span class="nl-icon">📞</span>聯繫窗口</a>
       <a class="nav-link" href="p8_cases.html"><span class="nl-icon">💡</span>AI實例</a>
+      <a class="nav-link" href="p9_centers.html"><span class="nl-icon">🏥</span>兩中心</a>
     </div>
   </nav>`;
   document.body.insertAdjacentHTML('afterbegin', nav);
