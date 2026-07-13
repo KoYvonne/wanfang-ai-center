@@ -45,6 +45,40 @@ body { padding-top: 0; }
 .sn-card .sn-icon { font-size: 22px; }
 .sn-card .sn-num { font-size: 9px; letter-spacing: 2px; opacity: .55; }
 .sn-card .sn-title { font-size: 12px; font-weight: 600; line-height: 1.3; }
+
+/* Projects section */
+.projects-section {
+  background: var(--bg); padding: 72px 48px 80px;
+}
+.projects-inner { max-width: 1100px; margin: 0 auto; }
+.projects-header { text-align: center; margin-bottom: 48px; }
+.projects-header h2 { font-size: clamp(22px,3vw,32px); font-weight: 900; color: var(--blue-dark); margin-bottom: 10px; }
+.projects-header p { font-size: 15px; color: var(--text-mid); }
+.project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+.project-item {
+  background: #fff; border: 1.5px solid var(--border); border-radius: 16px;
+  padding: 24px 26px; transition: transform .2s, box-shadow .2s;
+}
+.project-item:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(26,95,168,.1); }
+.project-item .pi-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.project-item .pi-tag {
+  font-size: 10px; font-weight: 600; letter-spacing: .5px; padding: 2px 10px;
+  border-radius: 20px;
+}
+.pi-tag-blue { background: var(--blue-light); color: var(--blue); }
+.pi-tag-green { background: var(--accent-light); color: #0A6E4F; }
+.pi-tag-orange { background: #FEF3D7; color: #7A5B0A; }
+.project-item h3 { font-size: 16px; font-weight: 700; color: var(--blue-dark); margin-bottom: 8px; line-height: 1.4; }
+.project-item p { font-size: 13.5px; color: var(--text-mid); line-height: 1.75; margin-bottom: 10px; }
+.project-item .pi-meta { font-size: 12px; color: var(--text-light); }
+.project-item .pi-meta strong { color: var(--text-mid); }
+.projects-more { text-align: center; margin-top: 36px; }
+.projects-more a {
+  display: inline-block; padding: 12px 32px; background: var(--blue);
+  color: #fff; border-radius: 10px; text-decoration: none; font-weight: 600;
+  font-size: 14px; transition: background .2s;
+}
+.projects-more a:hover { background: var(--blue-dark); }
 </style>
 </head>
 <body>
@@ -74,7 +108,49 @@ body { padding-top: 0; }
     <a class="sn-card" href="p7_contact.html"><div class="sn-icon">📞</div><div class="sn-num">07</div><div class="sn-title">聯繫窗口</div></a>
     <a class="sn-card" href="p8_cases.html"><div class="sn-icon">💡</div><div class="sn-num">08</div><div class="sn-title">AI實例</div></a>
     <a class="sn-card" href="p9_centers.html"><div class="sn-icon">🏥</div><div class="sn-num">09</div><div class="sn-title">兩中心</div></a>
-  </div>  
+  </div>
+</div>
+
+<div class="projects-section">
+  <div class="projects-inner">
+    <div class="projects-header">
+      <h2>進行中的AI臨床研究計畫</h2>
+      <p>萬芳醫院與三軍總醫院合作，推動多項AI臨床驗證與影響性研究</p>
+    </div>
+    <div class="project-grid">
+      <div class="project-item">
+        <div class="pi-tags"><span class="pi-tag pi-tag-green">隨機臨床試驗</span><span class="pi-tag pi-tag-blue">心電圖AI</span></div>
+        <h3>AI心電圖於STEMI管理之隨機臨床試驗</h3>
+        <p>探討論質計酬制度下，AI心電圖對ST區段上升心肌梗塞管理流程之影響，主要結局指標為 Door-to-Wire 時間。</p>
+        <div class="pi-meta"><strong>合作醫院：</strong>三總 · 高雄長庚 · 萬芳　｜　<strong>PI：</strong>林錦生</div>
+      </div>
+      <div class="project-item">
+        <div class="pi-tags"><span class="pi-tag pi-tag-green">跨院驗證</span><span class="pi-tag pi-tag-blue">心電圖AI</span></div>
+        <h3>AI輔助心電圖辨識急診非典型阻塞性心肌梗塞</h3>
+        <p>深度學習模型分析12導程心電圖，辨識STEMI及非STEMI之阻塞性心肌梗塞，內部驗證AUC達0.99，規劃TFDA及FDA認證。</p>
+        <div class="pi-meta"><strong>合作單位：</strong>三總 · 萬芳 · University of Rochester</div>
+      </div>
+      <div class="project-item">
+        <div class="pi-tags"><span class="pi-tag pi-tag-green">多中心回溯研究</span><span class="pi-tag pi-tag-blue">心電圖AI</span></div>
+        <h3>心電圖AI分析系統預測一年內死亡風險</h3>
+        <p>透過12導程心電圖人工智慧分析，預測病患一年內全因死亡風險，提供臨床預後評估參考。</p>
+        <div class="pi-meta"><strong>合作醫院：</strong>三總 · 高雄長庚 · 萬芳</div>
+      </div>
+      <div class="project-item">
+        <div class="pi-tags"><span class="pi-tag pi-tag-orange">認證申請中</span><span class="pi-tag pi-tag-blue">居家監測</span></div>
+        <h3>深度學習居家心電圖智慧監測與分析系統</h3>
+        <p>結合Apple Watch單導程心電圖與深度學習，進行心房顫動、心衰竭及高血鉀之遠端居家監測與篩檢。</p>
+        <div class="pi-meta"><strong>合作單位：</strong>三總 · 廣達電腦　｜　規劃申請 TFDA + FDA</div>
+      </div>
+      <div class="project-item">
+        <div class="pi-tags"><span class="pi-tag pi-tag-orange">IRB審查中</span><span class="pi-tag pi-tag-blue">醫學影像</span></div>
+        <h3>AI腹部電腦斷層輔助判讀氣腹風險</h3>
+        <p>AI腹部CT輔助診斷軟體，自動偵測游離氣體（氣腹），輔助急診醫師快速判讀，減少漏診風險。</p>
+        <div class="pi-meta"><strong>合作醫院：</strong>萬芳 · 亞東</div>
+      </div>
+    </div>
+    <div class="projects-more"><a href="p8_cases.html">查看完整案例 →</a></div>
+  </div>
 </div>
 
 </body>
